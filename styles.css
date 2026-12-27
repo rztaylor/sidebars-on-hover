@@ -1,0 +1,32 @@
+/* Pinned sidebar: tint its icon with the theme's accent colour. */
+.sidebars-on-hover-left-pinned .sidebar-toggle-button.mod-left .clickable-icon,
+.sidebars-on-hover-right-pinned .sidebar-toggle-button.mod-right .clickable-icon {
+	--icon-color: var(--interactive-accent);
+	--icon-color-hover: var(--interactive-accent);
+	--icon-opacity: 1;
+	color: var(--interactive-accent);
+	background-color: color-mix(in srgb, var(--interactive-accent) 15%, transparent);
+}
+
+/* Overlay mode: float a hover-opened sidebar above the note. */
+.workspace:has(> .sidebars-on-hover-overlay) {
+	position: relative;
+}
+
+.workspace > .workspace-split.sidebars-on-hover-overlay {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	height: auto;
+	z-index: var(--layer-sidedock, 10);
+	background-color: var(--background-secondary);
+	box-shadow: var(--shadow-l);
+}
+
+.workspace > .workspace-split.mod-left-split.sidebars-on-hover-overlay {
+	left: var(--sidebars-on-hover-offset, 0);
+}
+
+.workspace > .workspace-split.mod-right-split.sidebars-on-hover-overlay {
+	right: var(--sidebars-on-hover-offset, 0);
+}

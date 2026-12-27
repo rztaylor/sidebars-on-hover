@@ -1,0 +1,10 @@
+{
+  "id": "sidebars-on-hover",
+  "name": "Sidebars on Hover",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Opens the left and right sidebars on hover, sized to fit their content.",
+  "author": "switchblade34",
+  "authorUrl": "https://github.com/switchblade34",
+  "isDesktopOnly": true
+}
