@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "minAppVersion": "1.5.0",
   "description": "Opens the left and right sidebars on hover, sized to fit their content.",
-  "author": "switchblade34",
+  "author": "Mihir Gohad",
   "authorUrl": "https://github.com/switchblade34",
   "isDesktopOnly": true
 }
