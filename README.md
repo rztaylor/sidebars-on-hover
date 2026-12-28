@@ -2,7 +2,21 @@
 
 Keep your sidebars out of the way until you need them. Move the mouse to a sidebar icon or the edge of the window and the sidebar opens, already wide enough to read. Move away and it closes.
 
+![The left sidebar opens on hover, widens to fit long note names, and closes when the mouse leaves](images/left-sidebar.gif)
+
 Desktop only.
+
+## See it in action
+
+**Right sidebar:** opens from its icon or the window edge, wide enough to show all of its top icons.
+
+![The right sidebar opens from its icon and from the window edge, and closes when the mouse leaves](images/right-sidebar.gif)
+
+**Pinning:** double-click either icon to keep that sidebar open, and double-click again to unpin it.
+
+![Double-clicking a sidebar icon colors it and keeps the sidebar open after the mouse leaves](images/pin.gif)
+
+These clips use the optional **Float over the note** setting. By default, sidebars push the note aside.
 
 ## Features
 
