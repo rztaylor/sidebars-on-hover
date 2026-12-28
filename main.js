@@ -512,6 +512,7 @@ module.exports = class SidebarsOnHoverPlugin extends Plugin {
 	start() {
 		if (this.unloaded) return;
 		const { workspace } = this.app;
+		workspace.containerEl.classList.add('sidebars-on-hover-workspace');
 		this.sidebars.forEach((s) => s.attach());
 
 		this.registerEvent(
@@ -549,6 +550,7 @@ module.exports = class SidebarsOnHoverPlugin extends Plugin {
 		this.unloaded = true;
 		this.closeHoverOpened();
 		this.sidebars.forEach((s) => s.detach());
+		this.app.workspace.containerEl.classList.remove('sidebars-on-hover-workspace');
 	}
 
 	closeHoverOpened() {

@@ -6,6 +6,10 @@ Versions follow `x.y.z`:
 - **y**: minor changes, polish and tuning
 - **z**: bug fixes
 
+## 1.0.1 - 2026-12-28
+
+- Replaced a CSS selector that could slow down Obsidian. Nothing looks or works differently.
+
 ## 1.0.0 - 2026-12-27
 
 First release.

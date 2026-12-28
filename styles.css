@@ -9,7 +9,7 @@
 }
 
 /* Overlay mode: float a hover-opened sidebar above the note. */
-.workspace:has(> .sidebars-on-hover-overlay) {
+.workspace.sidebars-on-hover-workspace {
 	position: relative;
 }
 

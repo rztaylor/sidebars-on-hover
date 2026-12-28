@@ -1,7 +1,7 @@
 {
   "id": "sidebars-on-hover",
   "name": "Sidebars on Hover",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.5.0",
   "description": "Opens the left and right sidebars on hover, sized to fit their content.",
   "author": "Mihir Gohad",
