@@ -36,7 +36,7 @@ These clips use the optional **Float over the note** setting. By default, sideba
 | Single-click a sidebar icon | Opens or closes the sidebar |
 | Use Obsidian's sidebar hotkeys | Works as usual; a sidebar opened this way is pinned |
 
-A sidebar gets wider while open if its content needs it. It shrinks to fit the next time it opens. To set the width yourself, turn on **Keep my width** for that sidebar and drag its border.
+A sidebar gets wider while open if its content needs it. It shrinks to fit the next time it opens. To set the width yourself, turn off **Auto-fit** for that sidebar and drag its border.
 
 ## Settings
 
@@ -46,7 +46,7 @@ A sidebar gets wider while open if its content needs it. It shrinks to fit the n
 | Stay open while typing | On |
 | Open from the icon (left and right) | On |
 | Open from the window edge (left and right) | On |
-| Keep my width (left and right) | Off |
+| Auto-fit (left and right) | On |
 | Open delay | 120 ms |
 | Close delay | 250 ms |
 | Edge thickness | 5 px |
