@@ -7,6 +7,8 @@ const DEFAULT_SETTINGS = {
 	leftEdge: true,
 	rightIcon: true,
 	rightEdge: true,
+	leftKeepWidth: false,
+	rightKeepWidth: false,
 	overlay: false,
 	holdWhileTyping: true,
 	openDelay: 120, // ms the mouse must rest on an icon or edge
@@ -430,6 +432,7 @@ class HoverSidebar {
 	fit(allowShrink) {
 		const { split } = this;
 		if (!split || split.collapsed || this.plugin.pointer?.pressed) return;
+		if (this.plugin.settings[this.side + 'KeepWidth']) return; // Obsidian restores the last width by itself
 		const measured = this.side === 'left' ? measureTree(this.app, split) : measureTopIcons(this.app, split);
 		if (!measured) return; // nothing to measure in this view: keep the current width
 
@@ -459,10 +462,12 @@ class SidebarsOnHoverSettingTab extends PluginSettingTab {
 		this.heading('Left sidebar');
 		this.toggle('leftIcon', 'Open from the icon', 'Open when the mouse rests on the left sidebar icon.');
 		this.toggle('leftEdge', 'Open from the window edge', 'Open when the mouse rests on the left edge of the window.');
+		this.toggle('leftKeepWidth', 'Keep my width', 'Open at the width you last dragged the sidebar to, instead of fitting its content.');
 
 		this.heading('Right sidebar');
 		this.toggle('rightIcon', 'Open from the icon', 'Open when the mouse rests on the right sidebar icon.');
 		this.toggle('rightEdge', 'Open from the window edge', 'Open when the mouse rests on the right edge of the window.');
+		this.toggle('rightKeepWidth', 'Keep my width', 'Open at the width you last dragged the sidebar to, instead of fitting its content.');
 
 		this.heading('Timing and size');
 		this.slider('openDelay', 'Open delay', 'How long the mouse must rest before a sidebar opens, in milliseconds.', 0, 1000, 10);
