@@ -50,7 +50,7 @@ A sidebar gets wider while open if its content needs it. It shrinks to fit the n
 | Open delay | 120 ms |
 | Close delay | 250 ms |
 | Edge thickness | 5 px |
-| Maximum width | 80% of the window |
+| Auto-fit maximum width | 80% of the window |
 
 ## Installation
 

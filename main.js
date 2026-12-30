@@ -473,7 +473,7 @@ class SidebarsOnHoverSettingTab extends PluginSettingTab {
 		this.slider('openDelay', 'Open delay', 'How long the mouse must rest before a sidebar opens, in milliseconds.', 0, 1000, 10);
 		this.slider('closeDelay', 'Close delay', 'How long a sidebar stays open after the mouse leaves it, in milliseconds.', 0, 2000, 50);
 		this.slider('edgeSize', 'Edge thickness', 'Width of the area at the window edge that opens a sidebar, in pixels.', 1, 20, 1);
-		this.slider('maxWidth', 'Maximum width', 'The widest a sidebar may open, as a percentage of the window.', 20, 90, 5);
+		this.slider('maxWidth', 'Auto-fit maximum width', 'The widest a sidebar may open, as a percentage of the window.', 20, 90, 5);
 	}
 
 	heading(name) {
