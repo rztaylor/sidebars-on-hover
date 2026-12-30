@@ -18,6 +18,7 @@ const DEFAULT_SETTINGS = {
 const LEAVE_TOLERANCE_PX = 8; // slack past the sidebar border (covers the resize handle)
 const DOUBLE_CLICK_MS = 250;
 const REFLEX_CLICK_MS = 500; // a click this soon after a hover-open does not close it
+const HEADER_EDGE_PX = 5; // thickest edge beside the tab bar and note header, so their buttons stay reachable
 const MIN_WIDTH_PX = 200;
 const FIT_DEBOUNCE_MS = 80;
 const TEXT_SLACK_PX = 4; // avoids an ellipsis caused by sub-pixel rounding
@@ -309,11 +310,21 @@ class HoverSidebar {
 		);
 	}
 
-	atEdge({ x, y }) {
+	atEdge(pointer) {
+		const { x, y } = pointer;
 		const { edgeSize } = this.plugin.settings;
 		const area = this.app.workspace.containerEl.getBoundingClientRect();
 		if (y < area.top || y > area.bottom) return false; // keeps the window buttons usable
-		return this.side === 'left' ? x < edgeSize : x >= window.innerWidth - edgeSize;
+		const within = (size) => (this.side === 'left' ? x < size : x >= window.innerWidth - size);
+		return within(edgeSize) && (within(HEADER_EDGE_PX) || !this.besideHeader(pointer));
+	}
+
+	/** At the height of the top tab bar and note header, or over those of a lower pane. */
+	besideHeader({ y, target }) {
+		if (target?.closest?.('.workspace-tab-header-container, .view-header')) return true;
+		const bar = this.app.workspace.rootSplit.containerEl.querySelector('.workspace-tab-header-container');
+		const header = [...(bar?.parentElement.querySelectorAll('.view-header') ?? [])].find((el) => el.offsetParent !== null);
+		return y < Math.max(bar?.getBoundingClientRect().bottom ?? 0, header?.getBoundingClientRect().bottom ?? 0);
 	}
 
 	/** On the left this includes the ribbon's width, which lies between the edge and the sidebar. */
